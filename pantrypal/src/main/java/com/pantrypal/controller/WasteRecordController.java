@@ -1,0 +1,5 @@
+package com.pantrypal.controller;
+import com.pantrypal.model.*;import com.pantrypal.service.WasteRecordService;import com.pantrypal.repository.UserRepository;import org.springframework.web.bind.annotation.*;import org.springframework.security.core.annotation.AuthenticationPrincipal;import org.springframework.security.core.userdetails.UserDetails;import java.util.List;
+@RestController @RequestMapping("/api/waste") @CrossOrigin(origins="http://localhost:5173") public class WasteRecordController {private final WasteRecordService s;private final UserRepository users;public WasteRecordController(WasteRecordService s,UserRepository u){this.s=s;users=u;}private User user(UserDetails d){return users.findByEmail(d.getUsername()).orElseThrow();}
+@GetMapping public List<WasteRecord> getAllWasteRecords(@AuthenticationPrincipal UserDetails d){return s.getAllWasteRecords(user(d));}
+@PostMapping("/{id}") public WasteRecord markAsWasted(@PathVariable Long id,@AuthenticationPrincipal UserDetails d){return s.markAsWasted(id,user(d));}}
